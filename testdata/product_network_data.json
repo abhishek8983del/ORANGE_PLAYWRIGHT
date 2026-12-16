@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "location": { "id": 5, "name": "India R&D" },
+      "count": 5
+    },
+    {
+      "location": { "id": 2, "name": "Canada" },
+      "count": 2
+    },
+    {
+      "location": { "id": 1, "name": "France" },
+      "count": 3
+    }
+  ],
+  "meta": {
+    "otherEmployeeCount": 0,
+    "unassignedEmployeeCount": 1760,
+    "totalLocationCount": 3
+  },
+  "rels": []
+}

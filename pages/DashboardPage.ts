@@ -7,14 +7,16 @@ export class DashboardPage {
     private searchedResult: Locator;
     private directoryTitle: Locator;
     private directoryMenuItem: Locator;
+    private locationText:Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.dashboardTitle = page.getByRole('heading', { name: 'Dashboard' });
-        this.inputSearch = page.getByPlaceholder('Search');
-        this.searchedResult = page.locator('ul.oxd-main-menu li');
-        this.directoryTitle = page.locator('h6', { hasText: 'Directory' });
-        this.directoryMenuItem = page.getByRole('link', { name: 'Directory' })
+        this.dashboardTitle = this.page.getByRole('heading', { name: 'Dashboard' });
+        this.inputSearch = this.page.getByPlaceholder('Search');
+        this.searchedResult = this.page.locator('ul.oxd-main-menu li');
+        this.directoryTitle = this.page.locator('h6', { hasText: 'Directory' });
+        this.directoryMenuItem = this.page.getByRole('link', { name: 'Directory' })
+        this.locationText=this.page.locator('ul.oxd-chart-legend').nth(1).locator('li')
     }
     async isDashboardPageVisible(): Promise<boolean> {
         await this.dashboardTitle.waitFor({ state: 'visible' });
@@ -33,5 +35,10 @@ export class DashboardPage {
     }
     async clickOnDirectoryMenuItem(): Promise<void> {
         await this.directoryMenuItem.click();
+    }
+    async isLocationVisible(location:string):Promise<boolean>{
+        const locationItem=this.locationText.filter({hasText:location})
+        await locationItem.waitFor({state:'visible'});
+        return locationItem.isVisible()
     }
 }
