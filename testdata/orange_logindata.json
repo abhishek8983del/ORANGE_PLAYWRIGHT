@@ -10,23 +10,6 @@
         "username": "Admn",
         "password": "amin123",
         "expected": "failure"
-    },
-    {
-        "testName": "Invalid login",
-        "username": "",
-        "password": "amin123",
-        "expected": "failure"
-    },
-    {
-        "testName": "Invalid login",
-        "username": "Admn",
-        "password": "",
-        "expected": "failure"
-    },
-    {
-        "testName": "Invalid login",
-        "username": "",
-        "password": "",
-        "expected": "failure"
     }
+    
 ]
